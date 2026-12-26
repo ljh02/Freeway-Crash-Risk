@@ -1,4 +1,4 @@
-"""Read-only audit of existing accident/VDS matching; writes evidence under audit/.
+"""Read-only audit of existing accident/VDS matching; writes detailed evidence under the initial analysis data directory.
 
 Does not rerun or modify the original notebooks/data. Daily VDS checks are samples;
 merged-data counts and archived preprocessed-accident checks cover all rows.
@@ -11,8 +11,11 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(__file__).resolve().parent / "local"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import apte_paths as apte
+
+INITIAL_DATA = apte.AnalysisPaths("최초분석").data
+OUT = INITIAL_DATA / "매칭점검" / "재실행"
 KEY = ['사고일자', '사고시간', '노선명', '이정', '방향']
 
 
@@ -23,9 +26,9 @@ def state(up, down):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     sys.stdout.reconfigure(encoding='utf-8')
-    m = pd.read_csv(ROOT / 'merged_data.csv', encoding='cp949')
+    m = pd.read_csv(INITIAL_DATA / 'merged_data.csv', encoding='cp949')
     m['audit_row'] = np.arange(len(m))
     dt = pd.to_datetime(m['사고일자'].astype(str) + ' ' + m['사고시간'], format='%Y%m%d %H:%M')
     m['crash_datetime'] = dt
@@ -38,11 +41,11 @@ def main():
     zones = []
     inputs = []
     for year in (2017, 2018, 2019):
-        z = pd.read_csv(ROOT / f'data/ETC_VDS존_1일_1일_{year}1231.txt', encoding='cp949')
+        z = pd.read_csv(apte.REFERENCE / f'ETC_VDS존_1일_1일_{year}1231.txt', encoding='cp949')
         z['year'] = year
         assert not z['VDS_ID'].duplicated().any()
         zones.append(z)
-        with zipfile.ZipFile(ROOT / f'data/{year}년 전처리 중 데이터.zip') as arc:
+        with zipfile.ZipFile(apte.ARCHIVES / f'{year}년 전처리 중 데이터.zip') as arc:
             with arc.open(f'acc_{year}.csv') as stream:
                 a = pd.read_csv(stream, encoding='cp949')
         adt = pd.to_datetime(a['사고일자'].astype(str) + ' ' + a['사고시간'], format='mixed')
@@ -60,7 +63,7 @@ def main():
     summary = {
         'scope': 'All merged_data rows and all archived acc_YYYY.csv rows; sampled raw daily files only.',
         'merged_rows': len(m),
-        'exact_duplicate_excess_rows': int(pd.read_csv(ROOT / 'merged_data.csv', encoding='cp949').duplicated().sum()),
+        'exact_duplicate_excess_rows': int(pd.read_csv(INITIAL_DATA / 'merged_data.csv', encoding='cp949').duplicated().sum()),
         'accident_key_duplicate_excess_rows': int(m.duplicated(KEY).sum()),
         'non_boundary_rows': int(m['non_boundary'].sum()),
         'same_day_future_label_rows': int((m['non_boundary'] & ~m['date_rollover_bug']).sum()),
@@ -76,7 +79,7 @@ def main():
     # Index only the first record of each daily file; this does not audit full-day completeness.
     daily = {}
     for year in (2017, 2018, 2019):
-        for p in sorted((ROOT / f'vds_data/{year}').glob('*.csv')):
+        for p in sorted((apte.RAW_VDS / str(year)).glob('*.csv')):
             with p.open(encoding='cp949') as stream:
                 header = stream.readline().strip().split('|')
                 first = stream.readline().strip().split('|')
