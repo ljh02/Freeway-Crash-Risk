@@ -1,0 +1,45 @@
+﻿REFERENCES
+
+Ahn, S., Lee, J. and Chang, I.(2024), “Analysis of severity factor of secondary incidents along highway segment”, Journal of Korean Society of Intelligent Transport Systems, vol. 23, no. 6, pp.28-42.
+
+Cho, H. and Shim, J.(2006), 2004 Traffic Congestion Costs: Estimation and Trend Analysis, The Korea Transport Institute, p.22.
+
+Federal Highway Administration(2008), Project Development and Design Manual, Chapter 8, “Safety and Traffic Design”, U.S. Department of Transportation, pp.8-8–8-9.
+
+Golob, T. F., Recker, W. W. and Alvarez, V. M.(2004), “Freeway safety as a function of traffic flow”, Accident Analysis and Prevention, vol. 36, no. 6, pp.933-946.
+
+Imprialou, M. and Quddus, M.(2019), “Crash data quality for road safety research: Current state and future directions”, Accident Analysis and Prevention, vol. 130, pp.84-90.
+
+Korea Expressway Corporation, https://www.roadplus.co.kr/main, 2026.07.22.
+
+Korea Road Traffic Authority, https://taas.koroad.or.kr/sta/acs/exs/typical.do?menuId=WEB_KMP_OVT_UAS_ASA, 2026.07.22.
+
+Lee, C., Hellinga, B. and Saccomanno, F.(2003), “Real-time crash prediction model for application to crash prevention in freeway traffic”, Transportation Research Record: Journal of the Transportation Research Board, vol. 1840, no. 1, pp.67-77.
+
+Lee, J., Lee, S., Chang, J., Ahn, S. and Chang, I.(2025), “Analysis of secondary highway accident severity: Robust and quantile regression approach”, Journal of Korean Society of Intelligent Transport Systems, vol. 24, no. 6, pp.1-16.
+
+Park, S., Jang, K., Park, S. H., Kim, D.-K. and Chon, K. S.(2012), “Analysis of injury severity in traffic crashes: A case study of Korean expressways”, KSCE Journal of Civil Engineering, vol. 16, no. 7, pp.1280-1288.
+
+Quddus, M. A., Wang, C. and Ison, S. G.(2010), “Road traffic congestion and crash severity: Econometric analysis using ordered response models”, Journal of Transportation Engineering, vol. 136, no. 5, pp.424-435.
+
+Seol, J. and Jeong, N.(2013), A Study on the Socio-economic Consequences of Traffic Accidents, The Korea Transport Institute.
+
+Sun, K., Li, Y., Zeng, Q. and Wang, X.(2025), “Exploring the factors affecting the injury severity of crashes on mountainous freeways with high proportions of heavy vehicles considering their heterogeneous and interactive effects”, Sustainability, vol. 17, no. 4, article 1624.
+
+Washington, S. P., Karlaftis, M. G. and Mannering, F. L.(2003), Statistical and Econometric Methods for Transportation Data Analysis, Chapman & Hall/CRC, Boca Raton, Florida.
+
+World Health Organization, https://www.who.int/news/item/20-07-2026-road-deaths-fall-by-21--globally-but-stronger-action-is-needed-to-save-lives, 2026.07.22.
+
+Xu, C., Liu, P., Wang, W. and Li, Z.(2012), “Evaluation of the impacts of traffic states on crash risks on freeways”, Accident Analysis and Prevention, vol. 47, pp.162-171.
+
+Xu, C., Tarko, A. P., Wang, W. and Liu, P.(2013), “Predicting crash likelihood and severity on freeways with real-time loop detector data”, Accident Analysis and Prevention, vol. 57, pp.30-39.
+
+Yang, B., Wu, Y. and Zhang, W.(2020), “Analysis of freeway secondary crashes in different traffic flow states by three-phase traffic theory”, Journal of Advanced Transportation, vol. 2020, article 8890351.
+
+Yang, B., Guo, Y., Zhang, W., Yao, Y. and Wu, Y.(2024), “Exploring the impacts of traffic flow states on freeway normal crashes, primary crashes, and secondary crashes”, IET Intelligent Transport Systems, vol. 18, no. 3, pp.517-527.
+
+Yeo, H., Jang, K., Skabardonis, A. and Kang, S.(2013), “Impact of traffic states on freeway crash involvement rates”, Accident Analysis and Prevention, vol. 50, pp.713-723.
+
+Yoo, K., Jung, B. and Kim, Y.(1995), A Study on the Characteristics of Freeway Traffic Accidents and the Countermeasures, Korea Expressway Corporation.
+
+Zheng, Z., Ahn, S. and Monsere, C. M.(2010), “Impact of traffic oscillations on freeway crash occurrences”, Accident Analysis and Prevention, vol. 42, no. 2, pp.626-636.
