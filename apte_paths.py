@@ -1,8 +1,9 @@
-"""APTE 노트북에서 사용하는 데이터 위치. 데이터 폴더는 저장소와 나란히 둔다."""
+"""APTE 노트북의 데이터 경로. 기존 작업 폴더와 단독 복제한 저장소를 모두 지원한다."""
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent
-DATA_ROOT = REPOSITORY.parent / "데이터"
+external_data = REPOSITORY.parent / "데이터"
+DATA_ROOT = external_data if (external_data / "01_원자료").is_dir() else REPOSITORY / "데이터"
 RAW_CRASH = DATA_ROOT / "01_원자료" / "사고"
 RAW_VDS = DATA_ROOT / "01_원자료" / "VDS"
 REFERENCE = DATA_ROOT / "02_기준자료"
@@ -29,6 +30,6 @@ class AnalysisPaths:
 
     def prepare(self):
         if not DATA_ROOT.is_dir():
-            raise FileNotFoundError(f"저장소 옆에 데이터 폴더를 배치하세요: {DATA_ROOT}")
+            raise FileNotFoundError(f"데이터 폴더를 확인하세요: {DATA_ROOT}")
         for directory in (self.accidents, self.intermediate, self.results, COMMON_VDS, COMMON_CRASH):
             directory.mkdir(parents=True, exist_ok=True)
