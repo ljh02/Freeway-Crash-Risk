@@ -3,7 +3,8 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent
 external_data = REPOSITORY.parent / "데이터"
-DATA_ROOT = external_data if (external_data / "01_원자료").is_dir() else REPOSITORY / "데이터"
+internal_data = REPOSITORY / "데이터"
+DATA_ROOT = internal_data if internal_data.is_dir() and not (external_data / "01_원자료").is_dir() else external_data
 RAW_CRASH = DATA_ROOT / "01_원자료" / "사고"
 RAW_VDS = DATA_ROOT / "01_원자료" / "VDS"
 REFERENCE = DATA_ROOT / "02_기준자료"
@@ -11,7 +12,8 @@ COMMON_VDS = DATA_ROOT / "03_중간자료" / "공통" / "VDS"
 COMMON_CRASH = DATA_ROOT / "03_중간자료" / "공통" / "사고"
 SHARED_SEGMENTS = DATA_ROOT / "03_중간자료" / "공통" / "구간시간"
 ARCHIVES = DATA_ROOT / "05_보관본" / "연도별 전처리"
-REANALYSIS_NOTEBOOKS = REPOSITORY / "재분석"
+RISK_NOTEBOOKS = REPOSITORY / "노트북" / "04_사고위험·상태전이"
+SENSITIVITY_NOTEBOOKS = REPOSITORY / "노트북" / "06_민감도·반복성"
 
 
 class AnalysisPaths:

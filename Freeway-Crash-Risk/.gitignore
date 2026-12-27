@@ -10,16 +10,4 @@ audit/local/
 .jupyter_runtime/
 .ipynb_checkpoints/
 __pycache__/
-
-# Track the organized layout, reference files, and publishable analysis results.
-/데이터/**/*
-!/데이터/**/
-!/데이터/**/.gitkeep
-!/데이터/02_기준자료/ETC_VDS존_1일_1일_*.txt
-!/데이터/02_기준자료/ETC_도로중심선_1년_1년_2019.csv
-!/데이터/04_분석용/최초분석/매칭점검/matched_row_checks.csv
-!/데이터/04_분석용/최초분석/매칭점검/midnight_mismatches.csv
-!/데이터/04_분석용/최초분석/매칭점검/raw_sample_checks.csv
-!/데이터/04_분석용/최초분석/매칭점검/matching_audit_report.txt
-!/데이터/04_분석용/최초분석/매칭점검/matching_audit_summary.json
-!/데이터/04_분석용/재분석/결과/진행방향 반영 재분석 결과.md
+/데이터/
